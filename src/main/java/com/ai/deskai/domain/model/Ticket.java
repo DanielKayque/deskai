@@ -6,30 +6,19 @@ import java.util.UUID;
 
 public class Ticket {
     private UUID id;
-    private Customer customer;
+    private UUID customerId;
     private Instant createdAt;
     private String description;
     private TicketPriority priority;
     private TicketStatus status;
 
-    @Override
-    public boolean equals(Object o) {
-        if (o == null || getClass() != o.getClass()) return false;
-        Ticket ticket = (Ticket) o;
-        return Objects.equals(id, ticket.id) && Objects.equals(customer, ticket.customer) && Objects.equals(createdAt, ticket.createdAt) && Objects.equals(description, ticket.description) && priority == ticket.priority && status == ticket.status;
-    }
-
-    @Override
-    public int hashCode() {
-        return Objects.hash(id, customer, createdAt, description, priority, status);
-    }
 
     public UUID getId() {
         return id;
     }
 
-    public Customer getCustomer() {
-        return customer;
+    public UUID getCustomerId() {
+        return customerId;
     }
 
     public Instant getCreatedAt() {
@@ -48,12 +37,26 @@ public class Ticket {
         return status;
     }
 
-    public Ticket(UUID id, Customer customer, Instant createdAt, String description, TicketPriority priority) {
+    public Ticket(UUID id, UUID customerId, Instant createdAt, String description, TicketPriority priority) {
         this.id = id;
-        this.customer = customer;
+        this.customerId = customerId;
         this.createdAt = createdAt;
         this.description = description;
         this.priority = priority;
         this.status = TicketStatus.RECEIVED;
     }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        Ticket ticket = (Ticket) o;
+        return Objects.equals(id, ticket.id) && Objects.equals(customerId, ticket.customerId) && Objects.equals(createdAt, ticket.createdAt) && Objects.equals(description, ticket.description) && priority == ticket.priority && status == ticket.status;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(id, customerId, createdAt, description, priority, status);
+    }
+
+
 }

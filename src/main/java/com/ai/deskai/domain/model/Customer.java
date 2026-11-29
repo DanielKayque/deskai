@@ -7,21 +7,22 @@ import java.util.UUID;
 public class Customer {
     private UUID id;
     private String name;
-    private String email;
-    private String cpf;
+    private Email email;
+    private Cpf cpf;
     private String phone;
     private Instant createdAt;
 
     @Override
     public boolean equals(Object o) {
+        if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         Customer customer = (Customer) o;
-        return Objects.equals(id, customer.id) && Objects.equals(name, customer.name) && Objects.equals(email, customer.email) && Objects.equals(cpf, customer.cpf) && Objects.equals(phone, customer.phone) && Objects.equals(createdAt, customer.createdAt);
+        return Objects.equals(id, customer.id);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, name, email, cpf, phone, createdAt);
+        return Objects.hash(id);
     }
 
     public UUID getId() {
@@ -32,11 +33,11 @@ public class Customer {
         return name;
     }
 
-    public String getEmail() {
+    public Email getEmail() {
         return email;
     }
 
-    public String getCpf() {
+    public Cpf getCpf() {
         return cpf;
     }
 
@@ -48,12 +49,12 @@ public class Customer {
         return createdAt;
     }
 
-    public Customer(UUID id, String name, String email, String cpf, String phone, Instant createdAt) {
+    public Customer(UUID id, String name, Email email, Cpf cpf, String phone, Instant createdAt) {
         this.id = id;
         this.name = name;
         this.email = email;
         this.cpf = cpf;
         this.phone = phone;
-        this.createdAt = createdAt;
+        this.createdAt = Instant.now();
     }
 }
