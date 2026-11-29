@@ -7,5 +7,7 @@ CREATE TABLE tickets(
     updated_at TIMESTAMPTZ NOT NULL,
     status VARCHAR(20) NOT NULL DEFAULT 'RECEIVED',
 
-    CONSTRAINT fk_ticket_customer FOREIGN KEY (customer_id) REFERENCES customers(id)
+    CONSTRAINT fk_ticket_customer FOREIGN KEY (customer_id) REFERENCES customers(id),
+    CONSTRAINT chk_priority CHECK (priority IN ('LOW', 'MEDIUM', 'HIGH', 'CRITICAL')),
+    CONSTRAINT chk_status CHECK (status IN ('RECEIVED', 'PENDING', 'PROCESSING', 'CLASSIFIED', 'FAILED', 'REVIEW_REQUIRED'))
 );
