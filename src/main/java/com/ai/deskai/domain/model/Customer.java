@@ -55,6 +55,6 @@ public class Customer {
         this.email = email;
         this.cpf = cpf;
         this.phone = phone;
-        this.createdAt = Instant.now();
+        this.createdAt = createdAt;
     }
 }

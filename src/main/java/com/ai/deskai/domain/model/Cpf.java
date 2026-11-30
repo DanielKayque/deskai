@@ -12,6 +12,6 @@ public record Cpf(String value) {
         if (!PATTERN.matcher(value).matches()){
             throw new IllegalArgumentException("Cpf is not valid");
         }
-        value = value.replaceAll("\\D","^\\d{11}$");
+        value = value.replaceAll("\\D","");
     }
 }
