@@ -1,10 +1,11 @@
-package com.ai.deskai.out.persistence.entity;
+package com.ai.deskai.adapters.out.persistence.entity;
 
 import com.ai.deskai.domain.model.TicketPriority;
 import com.ai.deskai.domain.model.TicketStatus;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
 
 import java.time.Instant;
@@ -15,6 +16,7 @@ import java.util.UUID;
 @Builder
 @Entity
 @Table(name = "tickets")
+@Getter
 public class TicketEntity {
 
     @Id
