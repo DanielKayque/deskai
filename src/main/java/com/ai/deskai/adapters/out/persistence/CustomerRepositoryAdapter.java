@@ -1,11 +1,15 @@
 package com.ai.deskai.adapters.out.persistence;
 
+import com.ai.deskai.adapters.out.persistence.entity.CustomerEntity;
 import com.ai.deskai.adapters.out.persistence.mapper.CustomerMapper;
 import com.ai.deskai.adapters.out.persistence.repository.JpaCustomerRepository;
+import com.ai.deskai.domain.model.Cpf;
 import com.ai.deskai.domain.model.Customer;
+import com.ai.deskai.domain.model.Email;
 import com.ai.deskai.domain.repository.CustomerRepository;
 import org.springframework.stereotype.Component;
 
+import java.util.List;
 import java.util.Optional;
 
 @Component
@@ -26,9 +30,14 @@ public class CustomerRepositoryAdapter implements CustomerRepository {
         return mapper.toDomain(saved);
     }
 
-    // TODO: Implement findByCpf query using JpaCustomerRepository and add email/phone uniqueness checks
     @Override
-    public Optional<Customer> findByCpf(String cpf) {
-        return Optional.empty();
+    public List<Customer> findByCpfOrEmailOrPhone(Cpf cpf, Email email, String phone) {
+        List<CustomerEntity> customerEntities = repository.findByCpfOrEmailOrPhone(cpf.value(), email.email(), phone);
+
+        if (customerEntities.isEmpty()){
+            return List.of();
+        }
+
+        return customerEntities.stream().map(mapper::toDomain).toList();
     }
 }

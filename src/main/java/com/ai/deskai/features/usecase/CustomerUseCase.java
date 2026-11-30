@@ -2,9 +2,11 @@ package com.ai.deskai.features.usecase;
 
 import com.ai.deskai.domain.exception.CustomerAlreadyExistsException;
 import com.ai.deskai.domain.model.Customer;
+import com.ai.deskai.domain.model.Email;
 import com.ai.deskai.domain.repository.CustomerRepository;
 import com.ai.deskai.features.command.CreateCustomerCommand;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Instant;
 import java.util.UUID;
@@ -17,10 +19,13 @@ public class CustomerUseCase {
         this.repository = repository;
     }
 
-    // TODO: Annotate with @Transactional, validate duplicate email and phone, and add unit tests
+    @Transactional
     public void execute(CreateCustomerCommand command){
-        if (repository.findByCpf(command.cpf().value()).isPresent()){
-            throw new CustomerAlreadyExistsException("Customer already exists with this CPF " + command.cpf().value());
+
+        var check = repository.findByCpfOrEmailOrPhone(command.cpf(), command.email(), command.phone());
+
+        if (!check.isEmpty()){
+            throw new CustomerAlreadyExistsException("Customer already exists");
         }
 
         Customer customer = new Customer(

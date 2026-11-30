@@ -2,12 +2,13 @@ package com.ai.deskai.domain.repository;
 
 import com.ai.deskai.domain.model.Cpf;
 import com.ai.deskai.domain.model.Customer;
+import com.ai.deskai.domain.model.Email;
 
-import java.util.Optional;
+import java.util.List;
 
 public interface CustomerRepository {
 
     Customer save(Customer customer);
 
-    Optional<Customer> findByCpf(String cpf);
+    List<Customer> findByCpfOrEmailOrPhone(Cpf cpf, Email email, String phone);
 }
