@@ -1,8 +1,8 @@
 package com.ai.deskai.features.usecase;
 
+import com.ai.deskai.adapters.in.web.dto.CreateCustomerResponse;
 import com.ai.deskai.domain.exception.CustomerAlreadyExistsException;
 import com.ai.deskai.domain.model.Customer;
-import com.ai.deskai.domain.model.Email;
 import com.ai.deskai.domain.repository.CustomerRepository;
 import com.ai.deskai.features.command.CreateCustomerCommand;
 import org.springframework.stereotype.Service;
@@ -20,7 +20,7 @@ public class CustomerUseCase {
     }
 
     @Transactional
-    public void execute(CreateCustomerCommand command){
+    public CreateCustomerResponse execute(CreateCustomerCommand command){
 
         var check = repository.findByCpfOrEmailOrPhone(command.cpf(), command.email(), command.phone());
 
@@ -37,6 +37,8 @@ public class CustomerUseCase {
                 Instant.now()
         );
 
-        repository.save(customer);
+        Customer result = repository.save(customer);
+
+        return new CreateCustomerResponse(result.getName(), result.getEmail().email());
     }
 }

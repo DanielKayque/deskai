@@ -1,20 +1,19 @@
 package com.ai.deskai.adapters.in.web.dto;
 
 import jakarta.validation.constraints.Email;
-import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.NotBlank;
 
-// TODO: Replace @NotNull with @NotBlank on String fields
 public record CreateCustomerRequest(
-        @NotNull
+        @NotBlank(message = "Name cannot be null")
         String name,
 
-        @Email
-        @NotNull
+        @Email(message = "Invalid email format")
+        @NotBlank(message = "Email cannot be null")
         String email,
 
-        @NotNull
+        @NotBlank(message = "CPF cannot be null")
         String cpf,
 
-        @NotNull
+        @NotBlank(message = "Phone cannot be null")
         String phone) {
 }
