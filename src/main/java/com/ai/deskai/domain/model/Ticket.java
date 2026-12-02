@@ -11,7 +11,8 @@ public class Ticket {
     private String description;
     private TicketPriority priority;
     private TicketStatus status;
-
+    private UUID idempotencyKey;
+    private String requestHash;
 
     public UUID getId() {
         return id;
@@ -37,13 +38,23 @@ public class Ticket {
         return status;
     }
 
-    public Ticket(UUID id, UUID customerId, Instant createdAt, String description, TicketPriority priority) {
+    public UUID getIdempotencyKey() {
+        return idempotencyKey;
+    }
+
+    public String getRequestHash() {
+        return requestHash;
+    }
+
+    public Ticket(UUID id, UUID customerId, Instant createdAt, String description, TicketPriority priority, String requestHash, UUID idempotencyKey) {
         this.id = id;
         this.customerId = customerId;
         this.createdAt = createdAt;
         this.description = description;
         this.priority = priority;
         this.status = TicketStatus.RECEIVED;
+        this.requestHash = requestHash;
+        this.idempotencyKey = idempotencyKey;
     }
 
     @Override
@@ -57,6 +68,4 @@ public class Ticket {
     public int hashCode() {
         return Objects.hash(id, customerId, createdAt, description, priority, status);
     }
-
-
 }

@@ -33,7 +33,7 @@ public class TicketEntity {
     private String description;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "priority", nullable = false)
+    @Column(name = "priority", nullable = true)
     private TicketPriority priority;
 
     @Enumerated(EnumType.STRING)
@@ -42,4 +42,10 @@ public class TicketEntity {
 
     @Column(name = "updated_at", nullable = false)
     private Instant updatedAt;
+
+    @Column(name = "idempotency_key", nullable = false, unique = true)
+    private UUID idempotencyKey;
+
+    @Column(name = "request_hash", nullable = false)
+    private String requestHash;
 }
