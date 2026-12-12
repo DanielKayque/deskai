@@ -47,12 +47,16 @@ public class Ticket {
     }
 
     public Ticket(UUID id, UUID customerId, Instant createdAt, String description, TicketPriority priority, String requestHash, UUID idempotencyKey) {
+        this(id, customerId, createdAt, description, priority, TicketStatus.RECEIVED, requestHash, idempotencyKey);
+    }
+
+    public Ticket(UUID id, UUID customerId, Instant createdAt, String description, TicketPriority priority, TicketStatus status, String requestHash, UUID idempotencyKey) {
         this.id = id;
         this.customerId = customerId;
         this.createdAt = createdAt;
         this.description = description;
         this.priority = priority;
-        this.status = TicketStatus.RECEIVED;
+        this.status = status;
         this.requestHash = requestHash;
         this.idempotencyKey = idempotencyKey;
     }
