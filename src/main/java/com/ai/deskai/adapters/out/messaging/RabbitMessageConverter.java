@@ -9,7 +9,7 @@ import org.springframework.context.annotation.Configuration;
 public class RabbitMessageConverter {
 
     @Bean
-    private MessageConverter messageConverter() {
+    public MessageConverter messageConverter() {
         return new JacksonJsonMessageConverter("");
     }
 }

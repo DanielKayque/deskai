@@ -15,7 +15,7 @@ public class RabbitTopology {
     public static final String DEAD_LETTER_ROUTING_KEY = "processing.tickets.dead.letter.rk";
 
     @Bean
-    public Declarables rabbitTopology(){
+    public Declarables rabbitTopologyDeclarables(){
         TopicExchange exchange = new TopicExchange(EXCHANGE, true, false);
 
         DirectExchange dlx = new DirectExchange(DEAD_LETTER_EXCHANGE, true, false);
