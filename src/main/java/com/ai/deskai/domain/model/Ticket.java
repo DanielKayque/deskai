@@ -6,7 +6,7 @@ import java.util.UUID;
 
 public class Ticket {
     private UUID id;
-    private UUID customerId;
+    private UUID userId;
     private Instant createdAt;
     private String description;
     private TicketPriority priority;
@@ -18,8 +18,8 @@ public class Ticket {
         return id;
     }
 
-    public UUID getCustomerId() {
-        return customerId;
+    public UUID getUserId() {
+        return userId;
     }
 
     public Instant getCreatedAt() {
@@ -46,13 +46,13 @@ public class Ticket {
         return requestHash;
     }
 
-    public Ticket(UUID id, UUID customerId, Instant createdAt, String description, TicketPriority priority, String requestHash, UUID idempotencyKey) {
-        this(id, customerId, createdAt, description, priority, TicketStatus.RECEIVED, requestHash, idempotencyKey);
+    public Ticket(UUID id, UUID userId, Instant createdAt, String description, TicketPriority priority, String requestHash, UUID idempotencyKey) {
+        this(id, userId, createdAt, description, priority, TicketStatus.RECEIVED, requestHash, idempotencyKey);
     }
 
-    public Ticket(UUID id, UUID customerId, Instant createdAt, String description, TicketPriority priority, TicketStatus status, String requestHash, UUID idempotencyKey) {
+    public Ticket(UUID id, UUID userId, Instant createdAt, String description, TicketPriority priority, TicketStatus status, String requestHash, UUID idempotencyKey) {
         this.id = id;
-        this.customerId = customerId;
+        this.userId = userId;
         this.createdAt = createdAt;
         this.description = description;
         this.priority = priority;
@@ -65,11 +65,11 @@ public class Ticket {
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
         Ticket ticket = (Ticket) o;
-        return Objects.equals(id, ticket.id) && Objects.equals(customerId, ticket.customerId) && Objects.equals(createdAt, ticket.createdAt) && Objects.equals(description, ticket.description) && priority == ticket.priority && status == ticket.status;
+        return Objects.equals(id, ticket.id) && Objects.equals(userId, ticket.userId) && Objects.equals(createdAt, ticket.createdAt) && Objects.equals(description, ticket.description) && priority == ticket.priority && status == ticket.status;
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, customerId, createdAt, description, priority, status);
+        return Objects.hash(id, userId, createdAt, description, priority, status);
     }
 }

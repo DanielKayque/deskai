@@ -13,25 +13,22 @@ import java.util.UUID;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-@Table(name = "customers")
+@Table(name = "users")
 @Getter
-public class CustomerEntity {
+public class UserEntity {
 
     @Id
     private UUID id;
 
-    @Column(name = "name", nullable = false)
-    private String name;
+    @Column(name = "keycloak_id", unique = true, nullable = false)
+    private String keycloakId;
 
-    @Column(name = "cpf", unique = true, nullable = false)
-    private String cpf;
+    @Column(name = "preferred_name", nullable = false, length = 100)
+    private String preferredName;
 
-    @Column(name = "phone", unique = true, nullable = false)
-    private String phone;
-
-    @Column(name = "email", unique = true, nullable = false)
+    @Column(name = "email", unique = true, nullable = false, length = 100)
     private String email;
 
-    @Column(name = "created_at")
+    @Column(name = "created_at", nullable = false)
     private Instant createdAt;
 }

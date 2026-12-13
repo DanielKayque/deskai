@@ -1,6 +1,6 @@
 package com.ai.deskai.adapters.out.persistence.mapper;
 
-import com.ai.deskai.adapters.out.persistence.entity.CustomerEntity;
+import com.ai.deskai.adapters.out.persistence.entity.UserEntity;
 import com.ai.deskai.adapters.out.persistence.entity.TicketEntity;
 import com.ai.deskai.domain.model.Ticket;
 import org.springframework.stereotype.Component;
@@ -11,13 +11,13 @@ import java.time.Instant;
 public class TicketMapper {
 
     public TicketEntity toEntity(Ticket ticket) {
-        CustomerEntity customer = ticket.getCustomerId() != null
-                ? CustomerEntity.builder().id(ticket.getCustomerId()).build()
+        UserEntity user = ticket.getUserId() != null
+                ? UserEntity.builder().id(ticket.getUserId()).build()
                 : null;
 
         return TicketEntity.builder()
                 .id(ticket.getId())
-                .customer(customer)
+                .user(user)
                 .createdAt(ticket.getCreatedAt())
                 .description(ticket.getDescription())
                 .priority(ticket.getPriority())
@@ -31,7 +31,7 @@ public class TicketMapper {
     public Ticket toDomain(TicketEntity ticket) {
         return new Ticket(
                 ticket.getId(),
-                ticket.getCustomer() != null ? ticket.getCustomer().getId() : null,
+                ticket.getUser() != null ? ticket.getUser().getId() : null,
                 ticket.getCreatedAt(),
                 ticket.getDescription(),
                 ticket.getPriority(),
