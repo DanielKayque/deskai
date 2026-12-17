@@ -18,6 +18,7 @@ public class TicketMapper {
         return TicketEntity.builder()
                 .id(ticket.getId())
                 .user(user)
+                .title(ticket.getTitle())
                 .createdAt(ticket.getCreatedAt())
                 .description(ticket.getDescription())
                 .priority(ticket.getPriority())
@@ -32,6 +33,7 @@ public class TicketMapper {
         return new Ticket(
                 ticket.getId(),
                 ticket.getUser() != null ? ticket.getUser().getId() : null,
+                ticket.getTitle(),
                 ticket.getCreatedAt(),
                 ticket.getDescription(),
                 ticket.getPriority(),

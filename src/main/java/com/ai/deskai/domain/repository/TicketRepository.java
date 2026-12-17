@@ -7,7 +7,7 @@ import java.util.UUID;
 
 public interface TicketRepository {
 
-    Optional<Ticket> findByIdempotencyKey(UUID idempotencyKey);
+    Optional<Ticket> findByUserIdAndIdempotencyKey(UUID id, UUID idempotencyKey);
 
     Ticket save(Ticket ticket);
 }

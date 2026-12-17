@@ -7,6 +7,6 @@ public record CreateTicketRequest(
         @NotBlank
         String description,
         @NotBlank
-        Cpf cpf
+        String title
 ) {
 }
