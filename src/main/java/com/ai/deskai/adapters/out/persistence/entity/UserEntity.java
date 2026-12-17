@@ -21,7 +21,7 @@ public class UserEntity {
     private UUID id;
 
     @Column(name = "keycloak_id", unique = true, nullable = false)
-    private String keycloakId;
+    private UUID keycloakId;
 
     @Column(name = "preferred_name", nullable = false, length = 100)
     private String preferredName;
