@@ -2,6 +2,7 @@ package com.ai.deskai.adapters.in.web.controller.ticket;
 
 import com.ai.deskai.adapters.in.web.dto.ticket.CreateTicketResponse;
 import com.ai.deskai.adapters.in.web.security.JwtUserExtractor;
+import com.ai.deskai.domain.model.Ticket;
 import com.ai.deskai.features.auth.UserAuthenticated;
 import com.ai.deskai.adapters.in.web.dto.ticket.CreateTicketRequest;
 import com.ai.deskai.features.command.ticket.CreateTicketCommand;
@@ -33,7 +34,13 @@ public class CreateTicketController {
     ) {
         UserAuthenticated authenticated = JwtUserExtractor.extract(jwt);
 
-      return useCase.execute(authenticated, new CreateTicketCommand(idempotencyKey, request.title(), request.description()));
+      Ticket ticket =  useCase.execute(authenticated, new CreateTicketCommand(idempotencyKey, request.title(), request.description()));
 
+      return new CreateTicketResponse(
+              ticket.getId(),
+              ticket.getTitle(),
+              ticket.getDescription(),
+              ticket.getCreatedAt()
+      );
     }
 }

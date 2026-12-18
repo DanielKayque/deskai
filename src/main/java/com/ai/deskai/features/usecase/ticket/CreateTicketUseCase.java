@@ -26,27 +26,19 @@ public class CreateTicketUseCase {
     }
 
     @Transactional
-    public CreateTicketResponse execute(UserAuthenticated user, CreateTicketCommand command) {
+    public Ticket execute(UserAuthenticated user, CreateTicketCommand command) {
         var userFound = userRepository.findByKeycloakId(user.keycloakId()).orElseThrow(() -> new IllegalStateException("User not found"));
 
-        Optional<Ticket> ticketAlreadyExists = repository.findByUserIdAndIdempotencyKey(userFound.getId(), command.idempotencyKey());
+        Optional<Ticket> existing = repository.findByUserIdAndIdempotencyKey(userFound.getId(), command.idempotencyKey());
 
-        if (ticketAlreadyExists.isPresent()) {
+        if (existing.isPresent()) {
             String hash = RequestHashGenerator.generateHash(command);
+            Ticket ticket = existing.get();
 
-            if (ticketAlreadyExists.get().getRequestHash().equals(hash)) {
-                var ticket = ticketAlreadyExists.get();
-
-                return new CreateTicketResponse(
-                ticket.getId(),
-                ticket.getTitle(),
-                ticket.getDescription(),
-                ticket.getCreatedAt()
-                );
-
-            } else {
+            if (!existing.get().getRequestHash().equals(hash)) {
                 throw new IdempotencyKeyConflict("Idempotency-Key already exists with different request");
             }
+            return ticket;
         }
 
         Ticket ticket = new Ticket(
@@ -59,13 +51,6 @@ public class CreateTicketUseCase {
                 command.idempotencyKey()
         );
 
-        var saved = repository.save(ticket);
-
-        return new CreateTicketResponse(
-                saved.getId(),
-                saved.getTitle(),
-                saved.getDescription(),
-                saved.getCreatedAt()
-        );
+       return repository.save(ticket);
     }
 }
