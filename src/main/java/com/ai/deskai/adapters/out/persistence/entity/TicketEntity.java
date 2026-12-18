@@ -1,6 +1,5 @@
 package com.ai.deskai.adapters.out.persistence.entity;
 
-import com.ai.deskai.domain.model.TicketPriority;
 import com.ai.deskai.domain.model.TicketStatus;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -36,15 +35,8 @@ public class TicketEntity {
     private String description;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "priority", nullable = true)
-    private TicketPriority priority;
-
-    @Enumerated(EnumType.STRING)
     @Column(name = "status", nullable = false)
     private TicketStatus status;
-
-    @Column(name = "updated_at", nullable = false)
-    private Instant updatedAt;
 
     @Column(name = "idempotency_key", nullable = false)
     private UUID idempotencyKey;

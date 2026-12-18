@@ -5,7 +5,6 @@ import com.ai.deskai.adapters.out.persistence.entity.TicketEntity;
 import com.ai.deskai.domain.model.Ticket;
 import org.springframework.stereotype.Component;
 
-import java.time.Instant;
 
 @Component
 public class TicketMapper {
@@ -21,9 +20,7 @@ public class TicketMapper {
                 .title(ticket.getTitle())
                 .createdAt(ticket.getCreatedAt())
                 .description(ticket.getDescription())
-                .priority(ticket.getPriority())
                 .status(ticket.getStatus())
-                .updatedAt(ticket.getCreatedAt() != null ? ticket.getCreatedAt() : Instant.now())
                 .idempotencyKey(ticket.getIdempotencyKey())
                 .requestHash(ticket.getRequestHash())
                 .build();
@@ -36,7 +33,6 @@ public class TicketMapper {
                 ticket.getTitle(),
                 ticket.getCreatedAt(),
                 ticket.getDescription(),
-                ticket.getPriority(),
                 ticket.getStatus(),
                 ticket.getRequestHash(),
                 ticket.getIdempotencyKey()
