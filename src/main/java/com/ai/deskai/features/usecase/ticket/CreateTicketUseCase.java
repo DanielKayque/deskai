@@ -11,7 +11,6 @@ import com.ai.deskai.features.command.ticket.CreateTicketCommand;
 import com.ai.deskai.features.command.ticket.RequestHashGenerator;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import tools.jackson.databind.ObjectMapper;
 
 import java.time.Instant;
 import java.util.Map;
@@ -23,13 +22,11 @@ public class CreateTicketUseCase {
 
     private final TicketRepository repository;
     private final UserRepository userRepository;
-    private final ObjectMapper mapper;
     private final OutboxEventRepository outboxEventRepository;
 
-    public CreateTicketUseCase(TicketRepository ticketRepository, UserRepository userRepository, ObjectMapper mapper, OutboxEventRepository outboxEvent) {
+    public CreateTicketUseCase(TicketRepository ticketRepository, UserRepository userRepository, OutboxEventRepository outboxEvent) {
         this.repository = ticketRepository;
         this.userRepository = userRepository;
-        this.mapper = mapper;
         this.outboxEventRepository = outboxEvent;
     }
 
