@@ -7,6 +7,8 @@ import com.ai.deskai.domain.model.OutboxEvent;
 import com.ai.deskai.domain.repository.OutboxEventRepository;
 import org.springframework.stereotype.Component;
 
+import java.util.List;
+
 @Component
 public class OutboxEventRepositoryAdapter implements OutboxEventRepository {
     private final JpaOutboxEventRepository repository;
@@ -21,5 +23,12 @@ public class OutboxEventRepositoryAdapter implements OutboxEventRepository {
     public void save(OutboxEvent outboxEvent) {
         OutboxEventEntity entity = mapper.toEntity(outboxEvent);
         repository.save(entity);
+    }
+
+    @Override
+    public List<OutboxEvent> lockPendingBatch(int maxAttempts, int limit) {
+        var entities = repository.lockPendingBatch(maxAttempts, limit);
+
+        return entities.stream().map(mapper::toDomain).toList();
     }
 }
