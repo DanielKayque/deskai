@@ -1,6 +1,5 @@
 package com.ai.deskai.features.command.ticket;
 
-import com.ai.deskai.adapters.in.web.dto.ticket.CreateTicketRequest;
 
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
