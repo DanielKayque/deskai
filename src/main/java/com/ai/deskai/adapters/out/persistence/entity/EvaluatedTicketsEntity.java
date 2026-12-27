@@ -35,7 +35,7 @@ public class EvaluatedTicketsEntity {
     @Column(name = "ai_justification", columnDefinition = "TEXT")
     private String aiJustification;
 
-    @Column(name = "ai_model", nullable = false, length = 50)
+    @Column(name = "ai_model", nullable = true, length = 50)
     private String aiModel;
 
     @Enumerated(EnumType.STRING)

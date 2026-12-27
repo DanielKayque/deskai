@@ -11,4 +11,6 @@ import java.util.UUID;
 public interface JpaTicketCustomerRepository extends JpaRepository<TicketEntity, UUID> {
 
     Optional<TicketEntity> findByUserIdAndIdempotencyKey(UUID userId, UUID idempotencyKey);
+
+    Optional<TicketEntity> findById(UUID ticketId);
 }

@@ -34,4 +34,11 @@ public class TicketRepositoryAdapter implements TicketRepository {
 
         return  mapper.toDomain(saved);
     }
+
+    @Override
+    public Optional<Ticket> findById(UUID id) {
+        Optional<TicketEntity> entity = repository.findById(id);
+
+        return entity.map(mapper::toDomain);
+    }
 }

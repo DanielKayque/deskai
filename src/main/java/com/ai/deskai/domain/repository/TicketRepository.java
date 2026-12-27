@@ -10,4 +10,6 @@ public interface TicketRepository {
     Optional<Ticket> findByUserIdAndIdempotencyKey(UUID id, UUID idempotencyKey);
 
     Ticket save(Ticket ticket);
+
+    Optional<Ticket> findById(UUID id);
 }
