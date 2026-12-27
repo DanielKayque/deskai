@@ -48,5 +48,24 @@ dependencies {
 
 
 tasks.named('test') {
-	useJUnitPlatform()
+	useJUnitPlatform {
+		excludeTags 'eval'
+	}
+}
+
+tasks.register('evalTest', Test) {
+	description = 'Mede a classificação de prioridade da IA contra o gabarito humano.'
+	group = 'verification'
+	testClassesDirs = sourceSets.test.output.classesDirs
+	classpath = sourceSets.test.runtimeClasspath
+	useJUnitPlatform {
+		includeTags 'eval'
+	}
+	systemProperty 'eval.runs', providers.gradleProperty('evalRuns').getOrElse('1')
+	systemProperty 'eval.minAccuracy', providers.gradleProperty('evalMinAccuracy').getOrElse('0')
+	outputs.upToDateWhen { false }
+	testLogging {
+		showStandardStreams = true
+		exceptionFormat = 'full'
+	}
 }
