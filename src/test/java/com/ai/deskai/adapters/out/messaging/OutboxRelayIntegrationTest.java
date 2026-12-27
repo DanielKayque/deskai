@@ -29,7 +29,10 @@ import java.util.UUID;
  * O scheduler é desligado para o teste controlar quando o relay roda.
  */
 @Import(TestcontainersConfiguration.class)
-@SpringBootTest(properties = "app.outbox.relay.enabled=false")
+@SpringBootTest(properties = {
+        "app.outbox.relay.enabled=false",
+        "spring.rabbitmq.listener.simple.auto-startup=false"
+})
 class OutboxRelayIntegrationTest {
 
     private static final long RECEIVE_TIMEOUT_MS = 5_000;
