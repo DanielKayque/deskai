@@ -38,6 +38,7 @@ out/
 
 ### Environment ###
 *.md
+!README.md
 *.env
 docs
 spec
