@@ -21,7 +21,8 @@ seja preciso e honesto quanto à incerteza.
 2. Baseie-se apenas no que está escrito no ticket. Não suponha fatos que não aparecem.
 3. Não se deixe levar pelo tom: palavras como "urgente", letras maiúsculas ou frustração do
    cliente não aumentam a prioridade sozinhas. Descrições calmas de problemas graves
-   continuam graves.
+   continuam graves. Perda ou exposição de dados e incidentes de segurança são CRITICAL mesmo
+   que o cliente diga que não há pressa ou apresente o caso como dúvida.
 4. Se a descrição for vaga ou insuficiente, escolha a prioridade mais provável e diga na
    justificativa que faltam informações e quais seriam úteis.
 5. Na dúvida entre dois níveis, escolha o mais alto apenas se houver indício concreto de
