@@ -1,6 +1,5 @@
 package com.ai.deskai.adapters.out.persistence.entity;
 
-import com.ai.deskai.domain.model.TicketPriority;
 import com.ai.deskai.domain.model.TicketStatus;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -15,7 +14,7 @@ import java.util.UUID;
 @NoArgsConstructor
 @Builder
 @Entity
-@Table(name = "tickets")
+@Table(name = "tickets", uniqueConstraints = @UniqueConstraint(name = "uq_ticket_user_idempotency_key", columnNames = {"user_id", "idempotency_key"}))
 @Getter
 public class TicketEntity {
 
@@ -26,6 +25,9 @@ public class TicketEntity {
     @JoinColumn(name = "user_id", nullable = false)
     private UserEntity user;
 
+    @Column(name = "title", nullable = false, length = 255)
+    private String title;
+
     @Column(name = "created_at", nullable = false)
     private Instant createdAt;
 
@@ -33,17 +35,10 @@ public class TicketEntity {
     private String description;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "priority", nullable = true)
-    private TicketPriority priority;
-
-    @Enumerated(EnumType.STRING)
     @Column(name = "status", nullable = false)
     private TicketStatus status;
 
-    @Column(name = "updated_at", nullable = false)
-    private Instant updatedAt;
-
-    @Column(name = "idempotency_key", nullable = false, unique = true)
+    @Column(name = "idempotency_key", nullable = false)
     private UUID idempotencyKey;
 
     @Column(name = "request_hash", nullable = false)

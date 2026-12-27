@@ -9,7 +9,7 @@ public class RabbitTopology {
 
     public static final String EXCHANGE = "deskai.tickets";
     public static final String PROCESSING_QUEUE = "deskai.tickets.processing";
-    public static final String PROCESSING_ROUTING_KEY = "tickets";
+    public static final String TICKET_CREATED_ROUTING_KEY = "ticket.created";
     public static final String DEAD_LETTER_EXCHANGE = "deskai.tickets.dlx";
     public static final String DEAD_LETTER_QUEUE = "deskai.tickets.dlq";
     public static final String DEAD_LETTER_ROUTING_KEY = "processing.tickets.dead.letter.rk";
@@ -30,7 +30,7 @@ public class RabbitTopology {
 
         return new Declarables(
                 exchange, dlx, processingQueue, deadLetterQueue,
-        BindingBuilder.bind(processingQueue).to(exchange).with(PROCESSING_ROUTING_KEY),
+        BindingBuilder.bind(processingQueue).to(exchange).with(TICKET_CREATED_ROUTING_KEY),
         BindingBuilder.bind(deadLetterQueue).to(dlx).with(DEAD_LETTER_ROUTING_KEY));
     }
 }

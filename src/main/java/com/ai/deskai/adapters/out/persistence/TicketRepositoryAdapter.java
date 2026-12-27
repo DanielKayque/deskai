@@ -21,14 +21,10 @@ public class TicketRepositoryAdapter implements TicketRepository {
     }
 
     @Override
-    public Optional<Ticket> findByIdempotencyKey(UUID idempotencyKey) {
-        Optional<TicketEntity> entity = repository.findByIdempotencyKey(idempotencyKey);
+    public Optional<Ticket> findByUserIdAndIdempotencyKey(UUID userId, UUID idempotencyKey) {
+        Optional<TicketEntity> entity = repository.findByUserIdAndIdempotencyKey(userId, idempotencyKey);
 
-        if (entity.isPresent()) {
-        return entity.map(mapper::toDomain);
-        }
-
-        return Optional.empty();
+            return entity.map(mapper::toDomain);
     }
 
     @Override
@@ -37,5 +33,12 @@ public class TicketRepositoryAdapter implements TicketRepository {
         TicketEntity saved = repository.save(entity);
 
         return  mapper.toDomain(saved);
+    }
+
+    @Override
+    public Optional<Ticket> findById(UUID id) {
+        Optional<TicketEntity> entity = repository.findById(id);
+
+        return entity.map(mapper::toDomain);
     }
 }

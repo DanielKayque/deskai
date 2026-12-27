@@ -1,2 +1,0 @@
-ALTER TABLE tickets
-ADD COLUMN idempotency_key UUID NOT NULL UNIQUE, ADD COLUMN request_hash TEXT NOT NULL;

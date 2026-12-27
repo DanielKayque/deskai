@@ -6,12 +6,12 @@ import java.util.UUID;
 
 public class User {
     private UUID id;
-    private String keycloakId;
+    private UUID keycloakId;
     private String preferredName;
     private Email email;
     private Instant createdAt;
 
-    public User(UUID id, String keycloakId, String preferredName, Email email, Instant createdAt) {
+    public User(UUID id, UUID keycloakId, String preferredName, Email email, Instant createdAt) {
         this.id = id;
         this.keycloakId = keycloakId;
         this.preferredName = preferredName;
@@ -23,7 +23,7 @@ public class User {
         return id;
     }
 
-    public String getKeycloakId() {
+    public UUID getKeycloakId() {
         return keycloakId;
     }
 
